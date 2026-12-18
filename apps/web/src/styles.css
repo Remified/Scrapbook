@@ -1,0 +1,142 @@
+:root {
+  --backdrop: #ecebe7;
+  --backdrop-deep: #e2e0da;
+  --ink: #2b2a28;
+  --ink-soft: #8a877f;
+  --paper: #ffffff;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 45%, var(--backdrop) 40%, var(--backdrop-deep) 100%);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 20px;
+  flex-shrink: 0;
+}
+
+.wordmark {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.notebook-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- The notebook ---------- */
+
+.notebook {
+  position: relative;
+  display: flex;
+  border-radius: 3px;
+  /* Soft contact shadow plus a wider ambient shadow. */
+  box-shadow:
+    0 1px 2px rgba(40, 35, 25, 0.08),
+    0 6px 16px rgba(40, 35, 25, 0.1),
+    0 28px 60px -12px rgba(40, 35, 25, 0.22);
+}
+
+.page {
+  position: relative;
+  flex: 1;
+  background: var(--paper);
+}
+
+.page-left {
+  border-radius: 3px 0 0 3px;
+}
+
+.page-right {
+  border-radius: 0 3px 3px 0;
+}
+
+.notebook.single .page-right {
+  border-radius: 3px;
+}
+
+/* Faint curvature toward the binding on each page. */
+.page-left::after,
+.page-right::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9%;
+  pointer-events: none;
+}
+
+.page-left::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0));
+}
+
+.notebook:not(.single) .page-right::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0));
+}
+
+/* The centre spine where the two pages meet. */
+.spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.1)
+  );
+  z-index: 1;
+}
+
+.build-tag {
+  position: fixed;
+  right: 12px;
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  font-size: 11px;
+  color: var(--ink-soft);
+  opacity: 0.7;
+  user-select: none;
+}
